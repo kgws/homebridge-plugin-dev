@@ -5,6 +5,7 @@ services:
     restart: always
     ports:
       - 8581:8581
+      - 51318:51318
     environment:
       - HOMEBRIDGE_CONFIG_UI=1
       - HOMEBRIDGE_CONFIG_UI_PORT=8581

@@ -137,3 +137,45 @@ docker compose restart
 apt-get update
 apt-get install -y python3
 ```
+
+## iPhone の Home アプリとのペアリング
+
+### ネットワーク構成
+
+Docker on macOS ではコンテナが直接ホストネットワークに参加できないため、Homebridge が mDNS でアナウンスする HAP サービス（`_hap._tcp`）は iPhone に届きません。
+ただし Docker のポートフォワーディングにより、以下の経路で通信が成立します。
+
+```
+iPhone
+↓
+<Macのホスト名>.local:51318
+↓
+Homebridge コンテナ:51318
+```
+
+Mac のホスト名は以下のコマンドで確認できます。
+
+```bash
+scutil --get LocalHostName
+# 例: MacBook-Pro-14inch → MacBook-Pro-14inch.local
+```
+
+### ペアリング手順
+
+1. iPhone と Mac が**同じ Wi-Fi ネットワーク**に接続されていることを確認する
+2. Mac のブラウザで Homebridge UI（http://localhost:8581）を開く
+3. ステータス画面に表示されている QR コードを iPhone カメラでスキャンする
+4. iPhone の「ホーム」アプリが自動的に起動しペアリングが始まる
+5. `<Macのホスト名>.local:51318` 経由で接続が確立される
+
+> Home アプリの「近くのアクセサリ」に Homebridge は表示されません（mDNS による HAP サービスのアナウンスがコンテナ外に届かないため）。必ず QR コードスキャンを使用してください。
+
+## 設定
+
+| 項目 | 値 |
+|---|---|
+| Homebridge UI ポート | `8581` |
+| HAP ブリッジポート | `51318` |
+| タイムゾーン | `Asia/Tokyo` |
+
+ブリッジの PIN コードや username は `homebridge/config.json` で確認・変更できます。
