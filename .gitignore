@@ -1,0 +1,15 @@
+# macos
+.DS_Store
+
+# editor
+.idea
+.vimrc
+.sass-cache
+*.swp
+
+# homebridge
+homebridge/*
+!homebridge/.gitkeep
+
+# git
+!.gitkeep
